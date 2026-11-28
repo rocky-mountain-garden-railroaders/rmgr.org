@@ -165,7 +165,7 @@ and manual runs build without rerunning tests; successful builds on `main` deplo
 
 ### Calendar refresh and deployment
 
-The staging workflow runs every six hours and builds and deploys `staging`.
+The staging workflow runs daily at 06:17 UTC and builds and deploys `staging`.
 Each scheduled run also requests a separate run of the workflow on `main`, which
 builds and deploys production from `main`. The scheduled run only requests that
 production run; check the separate `main` run for its deployment result.
