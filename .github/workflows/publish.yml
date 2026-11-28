@@ -18,6 +18,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  refresh-production:
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/staging'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+    - name: Dispatch production build from main
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" --ref main
+
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20

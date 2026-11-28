@@ -163,6 +163,22 @@ still run if unit tests fail. Playwright reports and traces are retained as
 workflow artifacts for seven days. Pushes (including merges), scheduled runs,
 and manual runs build without rerunning tests; successful builds on `main` deploy.
 
+### Calendar refresh and deployment
+
+The staging workflow runs every six hours and builds and deploys `staging`.
+Each scheduled run also requests a separate run of the workflow on `main`, which
+builds and deploys production from `main`. The scheduled run only requests that
+production run; check the separate `main` run for its deployment result.
+Pushes to either branch deploy the corresponding environment. To refresh
+manually, run **Build and deploy site to Pages** from the Actions tab and select
+`staging` or `main` for the environment to refresh.
+
+Scheduled runs can be delayed, skipped, or blocked by environment protections
+and deployment concurrency. If the Google calendar feed is unavailable, a build
+can use a previously cached feed, so a successful deployment does not guarantee
+that calendar changes appear within 24 hours. If no usable cached feed exists,
+the build fails instead of publishing an empty calendar.
+
 The `main` ruleset requires the `build` check to pass with the branch up to date
 before merging. Organization administrators currently have a ruleset bypass.
 
